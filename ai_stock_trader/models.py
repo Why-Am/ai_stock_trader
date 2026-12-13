@@ -84,7 +84,8 @@ class Action(StrEnum):
     SELL = "sell"
 
 
-def _name(value: str, label: str) -> str:
+def validate_name(value: str, label: str) -> str:
+    """Validate and normalize an experiment or portfolio name."""
     normalized = value.strip()
     if not normalized or not _NAME_PATTERN.fullmatch(normalized):
         raise DomainValidationError(f"invalid {label}: use letters, numbers, spaces, '-' or '_'")
@@ -108,7 +109,7 @@ class PortfolioConfig:
     control_ticker: Ticker | None = None
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "name", _name(self.name, "portfolio name"))
+        object.__setattr__(self, "name", validate_name(self.name, "portfolio name"))
         try:
             object.__setattr__(self, "portfolio_type", PortfolioType(self.portfolio_type))
         except ValueError as exc:
@@ -147,7 +148,7 @@ class Experiment:
     portfolios: tuple[PortfolioConfig, ...]
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "name", _name(self.name, "experiment name"))
+        object.__setattr__(self, "name", validate_name(self.name, "experiment name"))
         start_date = cast(object, self.start_date)
         end_date = cast(object, self.end_date)
         if not isinstance(start_date, date) or isinstance(start_date, datetime):

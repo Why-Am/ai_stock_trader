@@ -46,13 +46,85 @@ def test_invalid_quote_leaves_no_partial_experiment(tmp_path, monkeypatch) -> No
     assert not (tmp_path / "active" / "Study").exists()
 
 
-def test_creation_rejects_end_before_start_without_creating(tmp_path, monkeypatch) -> None:
-    answers = iter(["Study", "2026-01-03", "2026-01-01"])
-    monkeypatch.setattr("builtins.input", lambda _: next(answers))
-    assert (
-        create_new_experiment.main(["--experiments-root", str(tmp_path)], market=FakeMarket()) == 1
+def test_creation_retries_end_before_start_without_reprompting_prior_dates(
+    tmp_path, monkeypatch
+) -> None:
+    answers = iter(
+        ["Study", "2026-01-03", "2026-01-01", "2026-01-04", "1", "Index", "control", "100", "AAPL"]
     )
-    assert not (tmp_path / "active" / "Study").exists()
+    prompts: list[str] = []
+
+    def input_fn(prompt: str) -> str:
+        prompts.append(prompt)
+        return next(answers)
+
+    monkeypatch.setattr("builtins.input", input_fn)
+    assert (
+        create_new_experiment.main(["--experiments-root", str(tmp_path)], market=FakeMarket()) == 0
+    )
+    assert prompts[:5] == [
+        "Experiment name: ",
+        "Start date (YYYY-MM-DD): ",
+        "End date (YYYY-MM-DD): ",
+        "End date (YYYY-MM-DD): ",
+        "Number of portfolios: ",
+    ]
+
+
+def test_invalid_inputs_retry_without_losing_previous_answers(tmp_path) -> None:
+    answers = iter(
+        [
+            "&",
+            "Study",
+            "not-a-date",
+            "2026-01-03",
+            "2026-01-01",
+            "2026-01-04",
+            "0",
+            "1",
+            "*",
+            "Index",
+            "other",
+            "control",
+            "-1",
+            "400",
+            "?",
+            "NVDA",
+        ]
+    )
+    prompts: list[str] = []
+
+    def input_fn(prompt: str) -> str:
+        prompts.append(prompt)
+        return next(answers)
+
+    market = FakeMarket()
+    assert (
+        create_new_experiment.main(
+            ["--experiments-root", str(tmp_path)], market=market, input_fn=input_fn
+        )
+        == 0
+    )
+    assert prompts == [
+        "Experiment name: ",
+        "Experiment name: ",
+        "Start date (YYYY-MM-DD): ",
+        "Start date (YYYY-MM-DD): ",
+        "End date (YYYY-MM-DD): ",
+        "End date (YYYY-MM-DD): ",
+        "Number of portfolios: ",
+        "Number of portfolios: ",
+        "Portfolio name: ",
+        "Portfolio name: ",
+        "Type (ai-managed/control): ",
+        "Type (ai-managed/control): ",
+        "Starting money: ",
+        "Starting money: ",
+        "Control ticker: ",
+        "Control ticker: ",
+    ]
+    assert market.lookups == ["NVDA"]
+    assert (tmp_path / "active" / "Study" / "Index_state.csv").exists()
 
 
 def test_daily_entrypoint_returns_nonzero_for_operational_error(monkeypatch) -> None:
