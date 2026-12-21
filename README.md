@@ -1,6 +1,6 @@
 # AI Stock Trader
 
-This project runs file-backed stock portfolio experiments. Each daily run uses Finnhub for market status, news, and current quotes. AI-managed portfolios receive decisions from the OpenRouter Agents SDK using `nvidia/nemotron-3.5-lightning`. The project records portfolio states and trades for review; it does not place orders with a brokerage.
+This project runs file-backed stock portfolio experiments. Each daily run uses Finnhub for market status, news, and current quotes. AI-managed portfolios receive decisions from the OpenRouter Agents SDK using `nvidia/nemotron-3.5-lightning:free`. The project records portfolio states and trades for review; it does not place orders with a brokerage.
 
 ## Requirements
 

@@ -29,7 +29,7 @@ uv run pytest --cov
 - pytest (package name `pytest`) for testing
 - `uv` for dependency management
 - The OpenRouter agents SDK (package name `openrouter-agent-sdk`) for AI inference
-    - Use this model: "nvidia/nemotron-3.5-lightning"
+    - Use this model: "nvidia/nemotron-3.5-lightning:free"
 - The Finnhub API (package name `finnhub-python`) for everything concerning the stock market - checking if it's open or closed, getting stock prices, market news, etc.
     - Use the following endpoints:
         - "market status"

@@ -109,6 +109,6 @@ def test_manager_retries_complete_attempt_and_stops_at_three() -> None:
 
 
 def test_missing_openrouter_key_fails_fast() -> None:
-    assert MODEL_NAME == "nvidia/nemotron-3.5-lightning"
+    assert MODEL_NAME == "nvidia/nemotron-3.5-lightning:free"
     with pytest.raises(ConfigurationError, match="OPENROUTER_API_KEY"):
         AIDecisionManager.from_environment(FakeMarket(), environ={})

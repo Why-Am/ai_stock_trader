@@ -17,7 +17,7 @@ from .market_data import MarketNews, Quote
 from .models import AIDecision, AITradeExplanation, PortfolioState, Ticker, Trade
 from .trading import apply_trade
 
-MODEL_NAME = "nvidia/nemotron-3.5-lightning"
+MODEL_NAME = "nvidia/nemotron-3.5-lightning:free"
 MAX_ATTEMPTS = 3
 
 
