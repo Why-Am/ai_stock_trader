@@ -1,5 +1,5 @@
 {
-  "end_date": "2027-01-01",
+  "end_date": "2027-01-21",
   "name": "AI_vs_S_and_P_500",
   "portfolios": [
     {
@@ -15,5 +15,5 @@
       "type": "control"
     }
   ],
-  "start_date": "2026-11-27"
+  "start_date": "2026-12-21"
 }
