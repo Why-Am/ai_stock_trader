@@ -28,7 +28,7 @@ def build_runner(experiments_root: str = "experiments") -> DailyRunner:
     return DailyRunner(ExperimentStorage(experiments_root), market, decisions)
 
 
-def main(argv: list[str] | None = None) -> int:
+def daily_run(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--experiments-root", default="experiments")
     parser.add_argument(
@@ -53,6 +53,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Daily run failed: {exc}", file=sys.stderr)
         return 1
 
+def main(argv: list[str] | None = None) -> int:
+    return daily_run(argv)
 
 if __name__ == "__main__":
     raise SystemExit(main())
