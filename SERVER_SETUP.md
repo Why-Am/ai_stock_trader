@@ -40,7 +40,7 @@ systemctl --user enable --now ai_stock_trader_daily_run.timer
 Check upcoming run times:
 
 ```
-systemctl list-timers --all
+systemctl --user list-timers --all
 ```
 
 View logs:
