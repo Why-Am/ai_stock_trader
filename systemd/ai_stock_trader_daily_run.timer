@@ -1,0 +1,8 @@
+[Unit]
+Description=Schedule AI stock trader runs
+
+[Timer]
+OnCalendar=Mon..Fri 02:00 America/New_York
+
+# Runs the job immediately on boot if the machine was powered off during its scheduled time
+# Persistent=true

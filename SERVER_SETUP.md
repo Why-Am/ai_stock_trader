@@ -21,3 +21,26 @@ A **Deploy Key** is an SSH key scoped to a single repository, minimizing blast r
    git commit -m "Automated update" || true
    git push git@github.com:USERNAME/REPO.git main
    ```
+
+## Systemd Timers
+
+Put the files in `systemd/` in `~/.config/systemd/user/`.
+
+Start the timer:
+
+```
+systemctl --user daemon-reload
+systemctl --user enable --now ai_stock_trader_daily_run.timer
+```
+
+Check upcoming run times:
+
+```
+systemctl list-timers --all
+```
+
+View logs:
+
+```
+journalctl -u ai_stock_trader_daily_run.service
+```
