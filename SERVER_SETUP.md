@@ -1,6 +1,6 @@
 # Server Setup
 
-## SSH Deploy Key
+## Setup GitHub Auth
 
 A **Deploy Key** is an SSH key scoped to a single repository, minimizing blast radius if the server is compromised.
 
@@ -22,16 +22,20 @@ A **Deploy Key** is an SSH key scoped to a single repository, minimizing blast r
    git push git@github.com:USERNAME/REPO.git main
    ```
 
-## Systemd Timers
+## Setup Daily Run
 
-Put the files in `systemd/` in `~/.config/systemd/user/`.
+1. Copy `run_daily_and_sync.sh` (note `.sh`) to `/usr/local/bin/`
 
-Start the timer:
+1. Copy the files in `systemd/` to `~/.config/systemd/user/`.
+
+1. Start the timer:
 
 ```
 systemctl --user daemon-reload
 systemctl --user enable --now ai_stock_trader_daily_run.timer
 ```
+
+## Helpful commands
 
 Check upcoming run times:
 

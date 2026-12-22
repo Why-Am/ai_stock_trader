@@ -3,4 +3,4 @@ Description=Run the AI stock trader
 
 [Service]
 Type=oneshot
-ExecStart=~/repos/ai_stock_trader/run_daily_and_sync.sh
+ExecStart=/usr/local/bin/run_daily_and_sync.sh
