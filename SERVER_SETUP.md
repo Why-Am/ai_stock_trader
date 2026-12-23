@@ -51,4 +51,6 @@ systemctl --user start ai_stock_trader_daily_run.service
 
 Check status:
 
+```
 systemctl --user status ai_stock_trader_daily_run.service
+```
