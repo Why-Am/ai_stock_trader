@@ -43,8 +43,12 @@ Check upcoming run times:
 systemctl --user list-timers --all
 ```
 
-View logs:
+Manually run:
 
 ```
-journalctl -u ai_stock_trader_daily_run.service
+systemctl --user start ai_stock_trader_daily_run.service
 ```
+
+Check status:
+
+systemctl --user status ai_stock_trader_daily_run.service
