@@ -3,4 +3,5 @@ Description=Run the AI stock trader
 
 [Service]
 Type=oneshot
+EnvironmentFile=%h/repos/ai_stock_trader/.env
 ExecStart=/usr/local/bin/run_daily_and_sync.sh

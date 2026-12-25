@@ -24,6 +24,8 @@ A **Deploy Key** is an SSH key scoped to a single repository, minimizing blast r
 
 ## Setup Daily Run
 
+1. Make a .env file with `FINNHUB_API_KEY` and `OPENROUTER_API_KEY` in the project root
+
 1. Copy `run_daily_and_sync.sh` (note `.sh`) to `/usr/local/bin/`
 
 1. Copy the files in `systemd/` to `~/.config/systemd/user/`.
