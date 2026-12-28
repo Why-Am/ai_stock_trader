@@ -2,6 +2,8 @@
 
 This project runs file-backed stock portfolio experiments. Each daily run uses Finnhub for market status, news, and current quotes. AI-managed portfolios receive decisions from the OpenRouter Agents SDK using `nvidia/nemotron-3.5-lightning:free`. The project records portfolio states and trades for review; it does not place orders with a brokerage.
 
+Disclaimer: this project is primarily made for its owner to use. As such, the documentation is unpolished and some configurations are hard-coded. It is also designed to store data in its own Git repository. Nevertheless, anybody is free to try and use it.
+
 ## Requirements
 
 - Python 3.14
