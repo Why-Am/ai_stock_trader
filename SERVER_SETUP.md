@@ -10,7 +10,10 @@ A **Deploy Key** is an SSH key scoped to a single repository, minimizing blast r
    ```
 2. **Add the public key to GitHub:**
    Go to your repo's **Settings > Deploy keys > Add deploy key**, paste `~/.ssh/github_deploy_key.pub`, and check **Allow write access**.
-3. **Push from your bash script** using `GIT_SSH_COMMAND` so it doesn't interfere with your default SSH keys:
+
+---
+
+- (Note for development) use `GIT_SSH_COMMAND` so it doesn't interfere with your default SSH keys:
    ```bash
    #!/usr/bin/env bash
    set -euo pipefail
