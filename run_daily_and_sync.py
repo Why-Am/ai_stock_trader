@@ -13,6 +13,7 @@ def main(argv: list[str] | None = None):
     time = datetime.datetime.now().isoformat()
     print(f"Starting run at {time}.")
     daily_run_exit = daily_run(argv)
+    print(f"Daily run exited with code {daily_run_exit}")
 
     env = os.environ.copy()
     env["GIT_SSH_COMMAND"] = "ssh -i ~/.ssh/github_deploy_key -o IdentitiesOnly=yes"
@@ -20,6 +21,7 @@ def main(argv: list[str] | None = None):
     commit_msg = f"errored run ({time})" if daily_run_exit != 0 else f"run ({time})"
 
     try:
+        run(["git", "pull"], cwd=PROJECT_ROOT, env=env, check=True)
         run(["git", "add", "."], cwd=PROJECT_ROOT, env=env, check=True)
         run(["git", "commit", "-m", commit_msg], cwd=PROJECT_ROOT, env=env, check=True)
         run(
