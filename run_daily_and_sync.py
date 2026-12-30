@@ -5,6 +5,7 @@ from subprocess import CalledProcessError, run
 from sys import exit
 
 PROJECT_ROOT = Path(__file__).parent
+UV_PATH = Path.home() / ".local" / "bin" / "uv"
 
 
 def main(argv: list[str] | None = None):
@@ -16,7 +17,7 @@ def main(argv: list[str] | None = None):
 
         time = datetime.datetime.now().isoformat()
         print(f"Starting run at {time}.")
-        run(["uv", "run", "run_daily.py"], cwd=PROJECT_ROOT, env=env, check=True)
+        run([UV_PATH, "run", "run_daily.py"], cwd=PROJECT_ROOT, env=env, check=True)
         commit_msg = f"run ({time})"
 
         run(["git", "add", "."], cwd=PROJECT_ROOT, env=env, check=True)
