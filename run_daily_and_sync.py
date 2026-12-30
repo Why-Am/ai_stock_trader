@@ -13,7 +13,7 @@ def main(argv: list[str] | None = None):
     env["GIT_SSH_COMMAND"] = "ssh -i ~/.ssh/github_deploy_key -o IdentitiesOnly=yes"
 
     try:
-        run(["git", "pull"], cwd=PROJECT_ROOT, env=env, check=True)
+        # run(["git", "pull"], cwd=PROJECT_ROOT, env=env, check=True)
 
         time = datetime.datetime.now().isoformat()
         print(f"Starting run at {time}.")
