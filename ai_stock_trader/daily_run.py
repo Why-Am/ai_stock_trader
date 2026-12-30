@@ -66,7 +66,6 @@ class DailyRunner:
         day = self.today()
         with _run_lock(self.storage.root):
             experiments = self.storage.discover()
-            print(f"Found experiments: {experiments}")
             active = {
                 item.name: self.storage.active / item.name
                 for item in experiments
