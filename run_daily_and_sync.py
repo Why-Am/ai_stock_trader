@@ -6,6 +6,7 @@ from sys import exit
 
 PROJECT_ROOT = Path(__file__).parent
 UV_PATH = Path.home() / ".local" / "bin" / "uv"
+REPO_SSH_URL = "git@github.com:Why-Am/ai_stock_trader.git"
 
 
 def main(argv: list[str] | None = None):
@@ -28,7 +29,7 @@ def main(argv: list[str] | None = None):
         run(["git", "add", "."], cwd=PROJECT_ROOT, env=env, check=True)
         run(["git", "commit", "-m", commit_msg], cwd=PROJECT_ROOT, env=env, check=True)
         run(
-            ["git", "push", "git@github.com:Why-Am/ai_stock_trader.git", "main"],
+            ["git", "push", REPO_SSH_URL, "main"],
             cwd=PROJECT_ROOT,
             env=env,
             check=True,
