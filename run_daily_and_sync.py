@@ -13,13 +13,18 @@ def main(argv: list[str] | None = None):
     env["GIT_SSH_COMMAND"] = "ssh -i ~/.ssh/github_deploy_key -o IdentitiesOnly=yes"
 
     try:
+        # Note: pulling now probably wouldn't modify the currently running
+        # script even if there are changes to it. Perhaps it should be separated.
         run(["git", "pull"], cwd=PROJECT_ROOT, env=env, check=True)
 
         time = datetime.datetime.now().isoformat()
         print(f"Starting run at {time}.")
-        run([UV_PATH, "run", "run_daily.py"], cwd=PROJECT_ROOT, env=env, check=True)
-        commit_msg = f"run ({time})"
 
+        # Run as a subprocess instead of directly so it has the PROJECT_ROOT
+        # working directory (but I suppose os.chroot() could work too)
+        run([UV_PATH, "run", "run_daily.py"], cwd=PROJECT_ROOT, env=env, check=True)
+
+        commit_msg = f"run ({time})"
         run(["git", "add", "."], cwd=PROJECT_ROOT, env=env, check=True)
         run(["git", "commit", "-m", commit_msg], cwd=PROJECT_ROOT, env=env, check=True)
         run(
